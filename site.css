@@ -197,16 +197,11 @@ p{margin:0}
   border-radius:var(--r-l);padding:14px 10px 10px;max-width:360px;margin:0 auto}
 .mie-map svg{width:100%;height:auto;display:block}
 .mie-base{fill:#e6f2f2}
-.mie-line{fill:none;stroke:var(--teal-dark);stroke-width:2;stroke-linejoin:round}
-.mr{stroke:#fff;stroke-width:1.6;cursor:pointer;transition:fill .3s ease,filter .3s ease}
-.mr[data-region="hokusei"]{fill:#46b4b7}
-.mr[data-region="chusei"]{fill:#2ba7aa}
-.mr[data-region="iga"]{fill:#93d1d3}
-.mr[data-region="nansei"]{fill:#1d9aa0}
-.mr[data-region="iseshima"]{fill:#6cc3c6}
-.mr[data-region="higashikishu"]{fill:#008f90}
-.mr:hover,.mr.hl{fill:#007a7c;filter:brightness(1.05)}
-.mlabs text{font-family:var(--font);font-size:13px;font-weight:700;fill:#fff;pointer-events:none;
+.mie-line{pointer-events:none;fill:none;stroke:var(--teal-dark);stroke-width:2;stroke-linejoin:round}
+.rzone{fill:#46b4b7;opacity:0;transition:opacity .3s ease;pointer-events:none}
+.rzone.hl{opacity:.38}
+.mlabs text.hl{fill:#db4545}
+.mlabs text{font-family:var(--font);font-size:13px;font-weight:700;fill:#075e61;pointer-events:auto;cursor:pointer;
   paint-order:stroke;stroke:rgba(0,90,92,.45);stroke-width:2.5px}
 .mlabs text.dk{fill:#08494c;stroke:rgba(255,255,255,.55)}
 .msea{font-family:var(--font);font-size:11.5px;fill:#9db8bd;font-weight:700;pointer-events:none}
@@ -293,15 +288,6 @@ footer .orgp{font-size:12px;color:#d5d5d5;margin-top:6px;line-height:1.7}
 .credit{font-size:11px;color:#cfcfcf;border-top:1px solid #6d6d6d;padding:10px 0 4px;line-height:1.7}
 .copy{font-size:11px;color:#cfcfcf;text-align:center;padding:6px 0 16px}
 
-/* Instagram 公式埋め込み(ig-embed.js) */
-.ig-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12px}
-.ig-open{font:inherit;font-weight:700;color:#fff;background:#b03060;border:none;border-radius:200px;padding:4px 12px;cursor:pointer}
-.ig-open:hover{background:#8f2450}
-.ig-open:disabled{opacity:.6;cursor:wait}
-.ig-box{padding:8px 0 14px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:center}
-.ig-box .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:400px!important}
-.ig-err{font-size:13px;color:var(--sub)}
-
 /* モバイル調整（末尾に置いて基本ルールへ確実に優先させる） */
 @media(max-width:640px){
   .sec-ttl .sub{order:3;flex-basis:100%}
@@ -327,3 +313,27 @@ footer .orgp{font-size:12px;color:#d5d5d5;margin-top:6px;line-height:1.7}
   .rv{opacity:1;transform:none}
   .mdots .pulse{display:none}
 }
+
+.mr{stroke:#fff;stroke-width:1.4;cursor:pointer;transition:filter .3s ease,opacity .45s ease}
+.mr[data-region="hokusei"]{fill:#46b4b7}
+.mr[data-region="chusei"]{fill:#2ba7aa}
+.mr[data-region="iga"]{fill:#93d1d3}
+.mr[data-region="nansei"]{fill:#1d9aa0}
+.mr[data-region="iseshima"]{fill:#6cc3c6}
+.mr[data-region="higashikishu"]{fill:#008f90}
+.mr:hover,.mr.hl{filter:brightness(1.08)}
+.mr.dim{opacity:.30}
+#mieSvg .mlabs{transition:opacity .35s ease}
+#mieSvg.zoomed .mlabs{opacity:0;pointer-events:none}
+.muni-g{opacity:0;pointer-events:none;transition:opacity .45s ease .2s}
+.muni-g.on{opacity:1;pointer-events:auto}
+.muni circle{fill:#fff;stroke:#075e61;stroke-width:.9}
+.muni text{font-family:var(--font);font-size:6.4px;font-weight:700;fill:#173f42;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:1.7px;stroke-linejoin:round}
+.muni:hover circle{fill:#db4545;stroke:#db4545}
+.muni:hover text{fill:#db4545}
+.map-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 6px}
+.map-crumb{font-weight:700;font-size:13.5px;color:#075e61}
+.map-back{font:inherit;font-size:12.5px;font-weight:700;color:#075e61;background:#eef7f7;border:1px solid #bfe0e0;border-radius:200px;padding:5px 12px;cursor:pointer;transition:background .25s ease,transform .15s ease}
+.map-back:hover{background:#dff1f1}
+.map-back:active{transform:scale(.96)}
+.map-hint{font-size:12px;color:var(--muted,#6b7a7c);margin:0 0 8px}
