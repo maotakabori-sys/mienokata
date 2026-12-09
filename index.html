@@ -42,9 +42,9 @@
         <a class="btn btn-ghost" href="#cities">自分の市町から探す</a>
       </div>
       <div class="coverage">
-        <div><b>30<i> 議会</i></b>県議会＋29市町（仮）</div>
-        <div><b>6<i> つの型</i></b>真似できる発信の型</div>
-        <div><b>412<i> 本</i></b>比べたリールの本数（仮）</div>
+        <div><b data-count="30">30<i> 議会</i></b>県議会＋29市町（仮）</div>
+        <div><b data-count="6">6<i> つの型</i></b>真似できる発信の型</div>
+        <div><b data-count="412">412<i> 本</i></b>比べたリールの本数（仮）</div>
         <div><b>週1<i> 回</i></b>お手本を更新（仮）</div>
       </div>
       <p class="note">掲載しているのは公開の投稿だけです。良い例のみを、実名で紹介しています</p>
@@ -196,38 +196,61 @@
     <div class="sec-ttl c-green"><h2>市町から探す</h2><span class="sub">議会ごとに、議員の公開SNSをまとめています。議員の名前で検索したときの受け皿です</span></div>
     <div class="city-flex">
       <div>
-        <div class="map" aria-label="三重県の市町マップ（位置はおおまか）">
-          <a class="t" style="grid-area:1/3" href="#">いなべ</a><a class="t" style="grid-area:1/4" href="#">東員</a><a class="t" style="grid-area:1/5" href="#">桑名</a><a class="t" style="grid-area:1/6" href="#">木曽岬</a>
-          <a class="t" style="grid-area:2/3" href="#">菰野</a><a class="t" style="grid-area:2/4" href="#">四日市</a><a class="t" style="grid-area:2/5" href="#">朝日</a><a class="t" style="grid-area:2/6" href="#">川越</a>
-          <a class="t" style="grid-area:3/3" href="#">亀山</a><a class="t on" style="grid-area:3/4" href="city-suzuka.html">鈴鹿</a>
-          <a class="t" style="grid-area:4/2" href="#">伊賀</a><a class="t" style="grid-area:4/3/6/5" href="#">津</a>
-          <a class="t" style="grid-area:5/2" href="#">名張</a>
-          <a class="t" style="grid-area:6/3/7/5" href="#">松阪</a><a class="t" style="grid-area:6/5" href="#">明和</a><a class="t" style="grid-area:6/6" href="#">伊勢</a>
-          <a class="t" style="grid-area:7/3" href="#">大台</a><a class="t" style="grid-area:7/4" href="#">多気</a><a class="t" style="grid-area:7/5" href="#">玉城</a><a class="t" style="grid-area:7/7" href="#">鳥羽</a>
-          <a class="t" style="grid-area:8/3" href="#">大紀</a><a class="t" style="grid-area:8/4" href="#">度会</a><a class="t" style="grid-area:8/5/8/7" href="#">南伊勢</a><a class="t" style="grid-area:8/7" href="#">志摩</a>
-          <a class="t" style="grid-area:9/2" href="#">紀北</a>
-          <a class="t" style="grid-area:10/2" href="#">尾鷲</a>
-          <a class="t" style="grid-area:11/1" href="#">熊野</a><a class="t" style="grid-area:11/2" href="#">御浜</a>
-          <a class="t" style="grid-area:12/1" href="#">紀宝</a>
-        </div>
-        <p class="map-note">タイルマップは位置の目安です（PC表示のみ）。スマホでは右の地域別一覧から探せます。市町名・人数はすべて仮です。</p>
+<div class="mie-map" role="img" aria-label="三重県の地域マップ（おおまかな位置）。北勢・中勢・伊賀・南勢・伊勢志摩・東紀州の6地域">
+        <svg viewBox="0 0 300 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="mieclip"><path d="M100,10 C130,2 168,2 196,12 C212,18 220,26 219,38 C216,62 207,88 198,110 C190,130 180,150 174,170 C168,190 166,206 170,222 C178,236 192,244 206,240 C222,236 230,228 242,231 C260,236 270,248 262,261 C252,273 234,277 219,286 C202,297 189,309 179,323 C167,341 157,357 149,375 C141,395 129,413 113,429 C101,443 89,453 75,459 C63,463 55,454 53,437 C49,411 52,385 54,357 C56,327 50,297 46,267 C42,239 45,215 39,197 C25,183 15,165 17,147 C19,127 31,112 47,104 C63,96 75,84 81,66 C87,45 92,26 100,10 Z"/></clipPath>
+          </defs>
+          <text class="msea" x="258" y="118" text-anchor="middle">伊勢湾</text>
+          <text class="msea" x="228" y="404" text-anchor="middle">熊野灘</text>
+          <path class="mie-base" d="M100,10 C130,2 168,2 196,12 C212,18 220,26 219,38 C216,62 207,88 198,110 C190,130 180,150 174,170 C168,190 166,206 170,222 C178,236 192,244 206,240 C222,236 230,228 242,231 C260,236 270,248 262,261 C252,273 234,277 219,286 C202,297 189,309 179,323 C167,341 157,357 149,375 C141,395 129,413 113,429 C101,443 89,453 75,459 C63,463 55,454 53,437 C49,411 52,385 54,357 C56,327 50,297 46,267 C42,239 45,215 39,197 C25,183 15,165 17,147 C19,127 31,112 47,104 C63,96 75,84 81,66 C87,45 92,26 100,10 Z"/>
+          <g clip-path="url(#mieclip)">
+            <a href="#region-hokusei" aria-label="北勢の市町一覧へ"><path class="mr" data-region="hokusei" d="M60,0 L240,0 C224,60 210,98 198,126 C150,138 104,140 70,128 C60,88 56,40 60,0 Z"/></a>
+            <a href="#region-iga" aria-label="伊賀の市町一覧へ"><path class="mr" data-region="iga" d="M0,92 L84,88 C86,120 84,160 76,206 L30,208 C12,180 4,140 0,110 Z"/></a>
+            <a href="#region-chusei" aria-label="中勢の市町一覧へ"><path class="mr" data-region="chusei" d="M70,128 C104,140 150,138 198,126 C186,152 176,178 171,206 C140,218 100,220 74,208 C80,180 78,152 70,128 Z"/></a>
+            <a href="#region-nansei" aria-label="南勢の市町一覧へ"><path class="mr" data-region="nansei" d="M74,208 C100,220 140,218 171,206 C176,232 190,252 206,258 C196,282 186,306 178,326 C130,332 84,324 56,302 C38,268 40,232 74,208 Z"/></a>
+            <a href="#region-iseshima" aria-label="伊勢志摩の市町一覧へ"><path class="mr" data-region="iseshima" d="M171,206 C184,234 198,246 214,240 C230,230 244,232 260,238 C274,248 268,264 250,274 C230,280 216,288 206,300 C190,282 176,246 171,206 Z"/></a>
+            <a href="#region-higashikishu" aria-label="東紀州の市町一覧へ"><path class="mr" data-region="higashikishu" d="M56,302 C84,324 130,332 178,326 C168,348 156,362 148,378 C140,398 128,416 112,432 C98,448 84,458 72,461 C58,458 50,440 50,410 C50,370 50,330 56,302 Z"/></a>
+          </g>
+          <path class="mie-line" d="M100,10 C130,2 168,2 196,12 C212,18 220,26 219,38 C216,62 207,88 198,110 C190,130 180,150 174,170 C168,190 166,206 170,222 C178,236 192,244 206,240 C222,236 230,228 242,231 C260,236 270,248 262,261 C252,273 234,277 219,286 C202,297 189,309 179,323 C167,341 157,357 149,375 C141,395 129,413 113,429 C101,443 89,453 75,459 C63,463 55,454 53,437 C49,411 52,385 54,357 C56,327 50,297 46,267 C42,239 45,215 39,197 C25,183 15,165 17,147 C19,127 31,112 47,104 C63,96 75,84 81,66 C87,45 92,26 100,10 Z"/>
+          <g class="mdots">
+            <circle cx="192" cy="96" r="3.2"/><text x="199" y="99">四日市</text>
+            <a href="city-suzuka.html" aria-label="鈴鹿市議会のページへ"><circle class="pulse" cx="178" cy="124" r="3.4"/><circle cx="178" cy="124" r="3.4"/><text x="185" y="127">鈴鹿</text></a>
+            <circle cx="163" cy="178" r="3.2"/><text x="170" y="181">津</text>
+            <circle cx="170" cy="214" r="3.2"/><text x="177" y="217">松阪</text>
+            <circle cx="206" cy="246" r="3.2"/><text x="213" y="242">伊勢</text>
+            <circle cx="140" cy="380" r="3.2"/><text x="147" y="383">尾鷲</text>
+          </g>
+          <g class="mlabs">
+            <text x="140" y="74" text-anchor="middle">北勢</text>
+            <text class="dk" x="45" y="152" text-anchor="middle">伊賀</text>
+            <text x="126" y="182" text-anchor="middle">中勢</text>
+            <text x="110" y="270" text-anchor="middle">南勢</text>
+            <text class="dk" x="230" y="278" text-anchor="middle" style="font-size:11.5px">伊勢志摩</text>
+            <text x="103" y="392" text-anchor="middle">東紀州</text>
+          </g>
+        </svg>
+        <p class="map-note">地図は地域のおおまかな位置を示したものです。地域名を選ぶと、地域ごとの一覧へ移動します。市町名・人数はすべて仮です。</p>
+      </div>
       </div>
       <div>
-        <div class="regions">
-          <div class="region"><h3>北勢<span>三重の北エリア</span></h3><ul>
+<div class="regions">
+          <div class="region" id="region-hokusei" data-region="hokusei"><h3 style="border-left-color:#46b4b7">北勢<span>三重の北エリア</span></h3><ul>
             <li><a href="#">四日市市<span class="cnt">議員 <b>34</b>人（仮）</span></a></li>
             <li><a href="city-suzuka.html">鈴鹿市<span class="cnt">議員 <b>32</b>人（仮）</span></a></li>
             <li><a href="#">桑名市<span class="cnt">議員 <b>26</b>人（仮）</span></a></li>
             <li><a href="#">亀山市・いなべ市ほか<span class="cnt">6市町の一覧へ</span></a></li></ul></div>
-          <div class="region"><h3>中勢・伊賀<span>県庁所在地と伊賀</span></h3><ul>
-            <li><a href="#">津市<span class="cnt">議員 <b>34</b>人（仮）</span></a></li>
+          <div class="region" id="region-chusei" data-region="chusei"><h3 style="border-left-color:#2ba7aa">中勢<span>県庁所在地・津</span></h3><ul>
+            <li><a href="#">津市<span class="cnt">議員 <b>34</b>人（仮）</span></a></li></ul></div>
+          <div class="region" id="region-iga" data-region="iga"><h3 style="border-left-color:#5db8bb">伊賀<span>伊賀・名張</span></h3><ul>
             <li><a href="#">伊賀市<span class="cnt">議員 <b>24</b>人（仮）</span></a></li>
             <li><a href="#">名張市<span class="cnt">議員 <b>20</b>人（仮）</span></a></li></ul></div>
-          <div class="region"><h3>南勢・伊勢志摩<span>伊勢湾から志摩へ</span></h3><ul>
-            <li><a href="#">松阪市<span class="cnt">議員 <b>28</b>人（仮）</span></a></li>
+          <div class="region" id="region-nansei" data-region="nansei"><h3 style="border-left-color:#1d9aa0">南勢<span>松阪・多気・大台</span></h3><ul>
+            <li><a href="#">松阪市<span class="cnt">議員 <b>28</b>人（仮）</span></a></li></ul></div>
+          <div class="region" id="region-iseshima" data-region="iseshima"><h3 style="border-left-color:#6cc3c6">伊勢志摩<span>伊勢・鳥羽・志摩</span></h3><ul>
             <li><a href="#">伊勢市<span class="cnt">議員 <b>24</b>人（仮）</span></a></li>
             <li><a href="#">志摩市・鳥羽市ほか<span class="cnt">8市町の一覧へ</span></a></li></ul></div>
-          <div class="region"><h3>東紀州<span>熊野灘に面した地域</span></h3><ul>
+          <div class="region" id="region-higashikishu" data-region="higashikishu"><h3 style="border-left-color:#008f90">東紀州<span>熊野灘に面した地域</span></h3><ul>
             <li><a href="#">尾鷲市<span class="cnt">議員 <b>13</b>人（仮）</span></a></li>
             <li><a href="#">熊野市<span class="cnt">議員 <b>14</b>人（仮）</span></a></li>
             <li><a href="#">紀北町・御浜町・紀宝町<span class="cnt">一覧へ</span></a></li></ul></div>
@@ -298,5 +321,52 @@
     <p class="copy">© 央舎 All rights reserved.（表記は見本）</p>
   </div>
 </footer>
+<script>
+(function(){
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 地図と地域リストのホバー連動 */
+  document.querySelectorAll('.mr, .region[data-region]').forEach(function(el){
+    var key = el.getAttribute('data-region'); if(!key) return;
+    function on(){ document.querySelectorAll('[data-region="'+key+'"]').forEach(function(t){ t.classList.add('hl'); }); }
+    function off(){ document.querySelectorAll('[data-region="'+key+'"]').forEach(function(t){ t.classList.remove('hl'); }); }
+    el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off);
+    el.addEventListener('focusin', on); el.addEventListener('focusout', off);
+  });
+  if(RM) return;
+  /* スクロールでふわりと表示 */
+  var targets = document.querySelectorAll('.panel, .cta, .region, .policy, .arow, .member, .stat, .mie-map');
+  if('IntersectionObserver' in window && targets.length){
+    targets.forEach(function(el){
+      el.classList.add('rv');
+      var sib = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay = Math.min(Math.max(sib,0) * 60, 300) + 'ms';
+    });
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold: 0.1});
+    targets.forEach(function(el){ io.observe(el); });
+  }
+  /* ヒーローの数字カウントアップ */
+  var nums = document.querySelectorAll('.coverage b[data-count]');
+  if('IntersectionObserver' in window && nums.length){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; io2.unobserve(e.target);
+        var b = e.target, goal = parseInt(b.getAttribute('data-count'), 10), node = b.firstChild;
+        if(!node || node.nodeType !== 3) return;
+        var t0 = null;
+        function step(ts){
+          if(!t0) t0 = ts;
+          var p = Math.min((ts - t0) / 900, 1), ease = 1 - Math.pow(1 - p, 3);
+          node.nodeValue = Math.round(goal * ease);
+          if(p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, {threshold: 0.4});
+    nums.forEach(function(b){ io2.observe(b); });
+  }
+})();
+</script>
 </body>
 </html>

@@ -185,5 +185,52 @@
     <p class="copy">© 央舎 All rights reserved.（表記は見本）</p>
   </div>
 </footer>
+<script>
+(function(){
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 地図と地域リストのホバー連動 */
+  document.querySelectorAll('.mr, .region[data-region]').forEach(function(el){
+    var key = el.getAttribute('data-region'); if(!key) return;
+    function on(){ document.querySelectorAll('[data-region="'+key+'"]').forEach(function(t){ t.classList.add('hl'); }); }
+    function off(){ document.querySelectorAll('[data-region="'+key+'"]').forEach(function(t){ t.classList.remove('hl'); }); }
+    el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off);
+    el.addEventListener('focusin', on); el.addEventListener('focusout', off);
+  });
+  if(RM) return;
+  /* スクロールでふわりと表示 */
+  var targets = document.querySelectorAll('.panel, .cta, .region, .policy, .arow, .member, .stat, .mie-map');
+  if('IntersectionObserver' in window && targets.length){
+    targets.forEach(function(el){
+      el.classList.add('rv');
+      var sib = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay = Math.min(Math.max(sib,0) * 60, 300) + 'ms';
+    });
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold: 0.1});
+    targets.forEach(function(el){ io.observe(el); });
+  }
+  /* ヒーローの数字カウントアップ */
+  var nums = document.querySelectorAll('.coverage b[data-count]');
+  if('IntersectionObserver' in window && nums.length){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; io2.unobserve(e.target);
+        var b = e.target, goal = parseInt(b.getAttribute('data-count'), 10), node = b.firstChild;
+        if(!node || node.nodeType !== 3) return;
+        var t0 = null;
+        function step(ts){
+          if(!t0) t0 = ts;
+          var p = Math.min((ts - t0) / 900, 1), ease = 1 - Math.pow(1 - p, 3);
+          node.nodeValue = Math.round(goal * ease);
+          if(p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, {threshold: 0.4});
+    nums.forEach(function(b){ io2.observe(b); });
+  }
+})();
+</script>
 </body>
 </html>
