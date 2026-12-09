@@ -293,6 +293,15 @@ footer .orgp{font-size:12px;color:#d5d5d5;margin-top:6px;line-height:1.7}
 .credit{font-size:11px;color:#cfcfcf;border-top:1px solid #6d6d6d;padding:10px 0 4px;line-height:1.7}
 .copy{font-size:11px;color:#cfcfcf;text-align:center;padding:6px 0 16px}
 
+/* Instagram 公式埋め込み(ig-embed.js) */
+.ig-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12px}
+.ig-open{font:inherit;font-weight:700;color:#fff;background:#b03060;border:none;border-radius:200px;padding:4px 12px;cursor:pointer}
+.ig-open:hover{background:#8f2450}
+.ig-open:disabled{opacity:.6;cursor:wait}
+.ig-box{padding:8px 0 14px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:center}
+.ig-box .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:400px!important}
+.ig-err{font-size:13px;color:var(--sub)}
+
 /* モバイル調整（末尾に置いて基本ルールへ確実に優先させる） */
 @media(max-width:640px){
   .sec-ttl .sub{order:3;flex-basis:100%}
