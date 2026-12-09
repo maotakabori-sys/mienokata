@@ -316,7 +316,7 @@ footer .orgp{font-size:12px;color:#d5d5d5;margin-top:6px;line-height:1.7}
   .mdots .pulse{display:none}
 }
 
-.mr{stroke:#fff;stroke-width:1.4;cursor:pointer;transition:filter .3s ease,opacity .45s ease}
+.mr{stroke:#fff;stroke-width:.7;cursor:pointer;transition:filter .3s ease,opacity .45s ease}
 .mr[data-region="hokusei"]{fill:#2f7fd0}
 .mr[data-region="chusei"]{fill:#57a639}
 .mr[data-region="iga"]{fill:#8e6cc8}
@@ -338,3 +338,6 @@ footer .orgp{font-size:12px;color:#d5d5d5;margin-top:6px;line-height:1.7}
 .map-back:hover{background:#dff1f1}
 .map-back:active{transform:scale(.96)}
 .map-hint{font-size:12px;color:var(--muted,#6b7a7c);margin:0 0 8px}
+
+.mr.sel{stroke:#db4545;stroke-width:1.6;filter:brightness(1.12)}
+.muni-t{font-family:var(--font);font-size:6.4px;font-weight:700;fill:#173f42;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:1.7px;stroke-linejoin:round;pointer-events:none}
