@@ -290,6 +290,16 @@ footer .orgp{font-size:12px;color:#d5d5d5;margin-top:6px;line-height:1.7}
 .credit{font-size:11px;color:#cfcfcf;border-top:1px solid #6d6d6d;padding:10px 0 4px;line-height:1.7}
 .copy{font-size:11px;color:#cfcfcf;text-align:center;padding:6px 0 16px}
 
+/* 準備中の表示(仮情報を外したあと) */
+.hero-solo{grid-template-columns:1fr!important}
+.arow.is-soon{color:var(--text)}
+.arow.is-soon:hover{background:none}
+.arow.is-soon:hover .tt{text-decoration:none}
+.arow .soon{align-self:center;flex:none;font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:200px;padding:2px 9px;white-space:nowrap}
+.region li .muni-soon{display:block;padding:6px 2px;border-bottom:1px dotted var(--line);color:var(--text);font-size:14px}
+.region li:last-child .muni-soon{border-bottom:none}
+div.assembly:hover{background:var(--pale-teal)}
+
 /* モバイル調整（末尾に置いて基本ルールへ確実に優先させる） */
 @media(max-width:640px){
   .sec-ttl .sub{order:3;flex-basis:100%}
