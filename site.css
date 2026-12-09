@@ -300,6 +300,64 @@ footer .orgp{font-size:12px;color:#d5d5d5;margin-top:6px;line-height:1.7}
 .region li:last-child .muni-soon{border-bottom:none}
 div.assembly:hover{background:var(--pale-teal)}
 
+/* ===== 整理(2026-12-09): 1段ヘッダー・型01の特集・準備中の一覧 ===== */
+.sitehead{background:#fff;border-bottom:1px solid var(--line)}
+.sitehead .wrap{display:flex;align-items:center;gap:12px 20px;padding:12px 0;flex-wrap:wrap}
+.mainnav{display:flex;align-items:center;gap:4px;margin-left:auto;flex-wrap:wrap}
+.mainnav a{color:var(--ink);font-size:14px;font-weight:700;padding:6px 10px;border-radius:var(--r-s);white-space:nowrap}
+.mainnav a:hover{text-decoration:none;background:var(--pale-teal)}
+.mainnav .u-cta{background:var(--red-dark);color:#fff;border-radius:200px;padding:6px 16px;margin-left:6px}
+.mainnav .u-cta:hover{background:var(--red)}
+@media(max-width:640px){
+  .sitehead .wrap{gap:8px}
+  .logo .tag{display:none}
+  .mainnav{margin-left:0;width:100%;justify-content:space-between;gap:0}
+  .mainnav a{font-size:13px;padding:6px 6px}
+  .mainnav .u-cta{margin-left:0;padding:6px 12px}
+}
+.hero .actions{margin-top:18px}
+.feature{display:grid;grid-template-columns:1fr;gap:16px;color:var(--text);margin-top:6px}
+.feature:hover{text-decoration:none}
+.feature:hover .feature-ttl{text-decoration:underline}
+.feature-photo img{width:100%;height:220px;object-fit:cover;border-radius:var(--r-m);display:block}
+.feature-bd{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.feature-ttl{font-size:22px;font-weight:700;color:var(--ink);line-height:1.45}
+.feature-why{font-size:14px;line-height:1.8}
+.feature-steps{display:flex;flex-direction:column;gap:6px;margin:4px 0;width:100%}
+.feature-steps span{display:flex;gap:10px;align-items:baseline;font-size:14px;font-weight:700;color:var(--ink)}
+.feature-steps b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--pale-teal);color:var(--teal-dark);font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.feature-meta{font-size:12px;color:var(--sub)}
+.feature .btn{margin-top:6px}
+@media(min-width:760px){
+  .feature{grid-template-columns:5fr 6fr;gap:24px;align-items:center}
+  .feature-photo img{height:300px}
+}
+.soon-ttl{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 4px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.soonlist{list-style:none;margin:0;padding:0}
+.soonlist li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dotted var(--line);font-size:14px;color:var(--text)}
+.soonlist li:last-child{border-bottom:none}
+.soonlist .tag{opacity:.75}
+.soonlist .t{flex:1;min-width:0}
+.soonlist .soon,.arow .soon{flex:none;font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:200px;padding:2px 9px;white-space:nowrap}
+
+/* ===== ページ分け(2026-12-09) ===== */
+.mainnav a[aria-current="page"]{background:var(--pale-teal)}
+.mainnav .u-cta[aria-current="page"]{background:var(--red)}
+.pg-h1{font-size:22px;font-weight:700}
+.pg-lead{font-size:14px;line-height:1.8;margin:4px 0 12px;max-width:40em}
+.more-row{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:14px;font-weight:700}
+.gates{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:760px){.gates{grid-template-columns:1fr 1fr}}
+.gate{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:16px 44px 16px 18px;color:var(--text)}
+.gate:hover{text-decoration:none;border-color:var(--teal)}
+.gate b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.gate span{font-size:13px;color:var(--sub);line-height:1.7}
+.gate i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:var(--teal-dark)}
+.gate-cta{border-color:var(--red)}
+.gate-cta i{color:var(--red-dark)}
+.gate-cta:hover{border-color:var(--red-dark)}
+.facttable.about{max-width:420px}
+
 /* モバイル調整（末尾に置いて基本ルールへ確実に優先させる） */
 @media(max-width:640px){
   .sec-ttl .sub{order:3;flex-basis:100%}
